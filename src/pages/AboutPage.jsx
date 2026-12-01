@@ -8,6 +8,16 @@ export default function AboutPage() {
         Chi siamo
       </h1>
 
+      <div className="bg-brand-champagne border border-brand-muted/15 rounded-lg p-8 max-w-3xl space-y-4 text-brand-muted leading-relaxed">
+      <p>
+          <strong className="text-brand-dark">Quipurati</strong> nasce con un
+          obiettivo preciso: rendere accessibile il fascino dell&apos;orologeria
+          curata, unendo estetica pulita, affidabilità e schede tecniche
+          trasparenti.
+        </p>
+      
+      </div>
+
 
 
   </section>
