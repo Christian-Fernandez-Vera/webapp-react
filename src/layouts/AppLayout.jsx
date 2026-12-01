@@ -1,5 +1,5 @@
 import { Outlet } from "react-router";
-import AppHeader from "./AppFooter";
+import AppHeader from "./AppHeader";
 import AppFooter from "./AppFooter";
 
 export default function AppLayout () {

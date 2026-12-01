@@ -1,8 +1,7 @@
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 
-export default function Homepage() {
-  // Hook per far fetching dei prodotti
+export default function HomePage() {
   return (
     <section className="bg-brand-champagne border-b border-brand-muted/15">
       <div className="max-w-6xl mx-auto px-6 py-24">

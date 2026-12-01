@@ -12,7 +12,7 @@ export default function NotFoundPage() {
         La rotta che hai inserito non esiste o il contenuto non è più
         disponibile.
       </p>
-      // link per tornare alla Home Page
+      {/* link per tornare alla Home Page */}
       <Link
         to="/"
         className="inline-block bg-brand-dark hover:bg-brand-surface text-brand-light px-7 py-3 rounded-md text-sm font-medium tracking-wide transition-colors"
