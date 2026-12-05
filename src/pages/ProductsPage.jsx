@@ -1,4 +1,29 @@
+
+
+
+
+
+
 export default function ProductsPage() {
+  const [products, setProducts] = useState([]);
+  const [isLoading, setIsloading] = useState(false);
+  const [error, setError] = useState("");
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   return (
     // paginazione prodotti
     <section className="max-w-6xl mx-auto px-6 py-16">
