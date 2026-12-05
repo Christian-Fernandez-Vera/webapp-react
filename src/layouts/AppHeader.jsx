@@ -27,7 +27,6 @@ export default function AppHeader() {
           <ul className="flex items-center gap-8">
             {navLinks.map((item) => (
               <li key={item.path}>
-                {/* NavLink per la navigazione */}
                 <NavLink
                   to={item.path}
                   end={item.path === "/"}
