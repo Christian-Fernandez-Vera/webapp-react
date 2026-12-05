@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { BACKEND_API } from "../lib/vars";
 
 
 
@@ -9,7 +11,27 @@ export default function ProductsPage() {
   const [isLoading, setIsloading] = useState(false);
   const [error, setError] = useState("");
 
-  
+  useEffect(() => {
+    async function fetchProducts() {
+      setIsloading(true);
+      setError("");
+
+      try {
+        const response = await fetch(`${BACKEND_API}products`)
+
+        if (!response.ok) {
+          throw new Error("Impossibile caricare il catalogo. Riprova più tardi.");
+        }
+
+
+        
+      }
+
+
+
+
+    }
+  })
 
 
 
