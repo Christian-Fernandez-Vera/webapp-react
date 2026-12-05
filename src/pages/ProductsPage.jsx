@@ -52,6 +52,7 @@ export default function ProductsPage() {
   return (
     // paginazione prodotti
     <section className="max-w-6xl mx-auto px-6 py-16">
+      <div className="mb=10">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent mb-2">
         Quipurati Store
       </p>
@@ -61,10 +62,15 @@ export default function ProductsPage() {
       </h1>
       {/* qui ci va il filtro per tipo di orologi */}
       <p className="text-brand-muted max-w-2xl">
-        Qui visualizzeremo l&apos;archivio dei prodotti recuperati dal back-end
-        Express tramite l&apos;endpoint{" "}
+        Selezione di segnatempo e accessori attivi disponibili nel nostro catalogo. 
+        {/* Qui visualizzeremo l&apos;archivio dei prodotti recuperati dal back-end
+        Express tramite l&apos;endpoint{" "} */}
         <code className="text-brand-dark font-medium">/api/products</code>.
       </p>
+
+      </div>
+
+ 
     </section>
   );
 }
