@@ -23,15 +23,18 @@ export default function ProductsPage() {
           throw new Error("Impossibile caricare il catalogo. Riprova più tardi.");
         }
 
-
-        
+        const data = await response.json();
+        setProducts(data);
+      } catch (err) {
+        console.error(err);
+        setError(err.message);
+      } finally {
+        setIsloading(false);
       }
-
-
-
-
     }
-  })
+
+    fetchProducts();
+  }, []);
 
 
 
