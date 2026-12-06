@@ -1,5 +1,6 @@
 import Alert from "../components/Alert";
 import Loader from "../components/Loader";
+import { Calendar } from "lucide-react";
 import { AlertCircle } from "lucide-react";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
@@ -74,10 +75,14 @@ return (
               {product.category.name}
             </span>
           )}
-          
 
-
+          <span className="inline-flex items-center gap-1.5 text-xs text-brand-muted">
+            <Calendar className="w-3.5 h-3.5" />
+            Inserito il {new Date(product.createdAt).toLocaleDateString("it-IT")}
+          </span>
         </div>
+
+        
 
 
 
