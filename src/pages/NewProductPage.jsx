@@ -69,10 +69,27 @@ export default function NewProductPage() {
             }
             placeholder="Es. Chronomaster Automatico"
             className="w-full bg-white border border-brand-muted/30 rounded-md px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-accent"
-             />
+            />
           </div>
 
-
+          <div>
+            <label 
+            htmlFor="brand"
+            className="block text-sm font-medium text-brand-dark mb-1.5"
+            >
+              Brand
+            </label>
+            <input
+            id="brand" 
+            type="text"
+            value={fields.brand}
+            onChange={(e) =>
+              setFields((actual) => ({ ...actual, brand: e.target.value }))
+            }
+              placeholder="Es. Pagani Design"
+              className="w-full bg-white border border-brand-muted/30 rounded-md px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-accent"            
+            />
+          </div>
         </div>
 
 
