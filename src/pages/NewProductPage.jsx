@@ -195,6 +195,13 @@ export default function NewProductPage() {
             }
             className="w-4 h-4 accent-brand-accent rounded cursor-pointer"
           />
+          <label
+            htmlFor="isActive"
+            className="text-sm text-brand-dark cursor-pointer select-none"
+          >
+            Rendi questo prodotto visibile nel catalogo pubblico
+          </label>
+        </div>
 
 
 
