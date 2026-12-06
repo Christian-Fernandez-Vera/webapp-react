@@ -1,5 +1,8 @@
 import { useEffect } from "react";
 import { BACKEND_API } from "../lib/vars";
+import { Loader } from "lucide-react";
+import Alert from "../components/Alert";
+import { AlertCircle } from "lucide-react";
 
 
 
@@ -67,8 +70,34 @@ export default function ProductsPage() {
         Express tramite l&apos;endpoint{" "} */}
         <code className="text-brand-dark font-medium">/api/products</code>.
       </p>
-
       </div>
+
+      {/* Feedback di caricamento e errore */}
+        {isLoading && <Loader text="Caricamento catalogo Quipurati..." />}
+
+        {error !== "" && (
+          <Alert type="danger">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{error}</span>
+          </Alert>
+        )}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
 
  
     </section>
