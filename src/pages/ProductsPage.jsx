@@ -40,7 +40,7 @@ export default function ProductsPage() {
   return (
     // paginazione prodotti
     <section className="max-w-6xl mx-auto px-6 py-16">
-      <div className="mb=10">
+      <div className="mb-10">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent mb-2">
           Quipurati Store
         </p>
@@ -97,7 +97,7 @@ export default function ProductsPage() {
                   to={`/products/${product.id}`}
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-dark hover:text-brand-accent transition-colors"
                 >
-                  <span>Scopri detagli</span>
+                  <span>Scopri dettagli</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
