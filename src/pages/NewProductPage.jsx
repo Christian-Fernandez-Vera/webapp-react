@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { BACKEND_API } from "../lib/vars";
 import { useEffect } from "react";
+import { Plus } from "lucide-react";
 
 
 export default function NewProductPage() {
@@ -203,23 +204,17 @@ export default function NewProductPage() {
           </label>
         </div>
 
-
-
-
-
-
-
-
-
-
+        {/* Pulsante Invia */}
+        <div>
+            <button
+            type="submit"
+            className="inline-flex items-center gap-2 bg-brand-accent hover:bg-brand-accent-hover text-white px-6 py-3 rounded-md text-sm font-medium tracking-wide transition-colors cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Crea prodotto</span>    
+            </button>
+        </div>
       </form>
-
-
-
     </section>
-  )
-
-
-
-
+  );
 }
