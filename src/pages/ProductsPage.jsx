@@ -84,6 +84,7 @@ export default function ProductsPage() {
                   {product.name}
                 </h2>
                 <p className="text-lg font-semibold text-brand-dark mb-1">
+                  {/* productController.index devuelve: id, nome, marca, prezzo, stock, isActive. dove prezzo viene come stringa decimale desde MySQL/Prisma ("149.90"), come lo formateamos con Number(product.price).toFixed(2). */}
                   € {Number(product.price).toFixed(2)}
                 </p>
                 <p className="text-xs text-brand-muted">
