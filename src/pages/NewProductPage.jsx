@@ -113,29 +113,79 @@ export default function NewProductPage() {
         </div>
 
         {/* Prezzo, disponibilità e categoria */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <label 
-            htmlFor="price"
-            className="block text-sm font-medium text-brand-dark mb-1.5"          
+            <label
+              htmlFor="price"
+              className="block text-sm font-medium text-brand-dark mb-1.5"
             >
               Prezzo (€)
             </label>
-            <input 
-            id="price"
-            type="number"
-            step="0.01"
-            min="0"
-            value={fields.price}
-            onChange={(e) =>
-              setFields((actual) => ({ ...actual, price: e.target.value }))
-            }
-            className="w-full bg-white border border-brand-muted/30 rounded-md px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-accent"           
+            <input
+              id="price"
+              type="number"
+              step="0.01"
+              min="0"
+              value={fields.price}
+              onChange={(e) =>
+                setFields((actual) => ({ ...actual, price: e.target.value }))
+              }
+              className="w-full bg-white border border-brand-muted/30 rounded-md px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-accent"
             />
           </div>
 
+          <div>
+            <label
+              htmlFor="stock"
+              className="block text-sm font-medium text-brand-dark mb-1.5"
+            >
+              Stock
+            </label>
+            <input
+              id="stock"
+              type="number"
+              min="0"
+              value={fields.stock}
+              onChange={(e) =>
+                setFields((actual) => ({
+                  ...actual,
+                  stock: Number(e.target.value),
+                }))
+              }
+              className="w-full bg-white border border-brand-muted/30 rounded-md px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-accent"
+            />
+          </div>
+            <label
+              htmlFor="category"
+              className="block text-sm font-medium text-brand-dark mb-1.5"
+            >
+              Categoria
+              </label>
+            <select
+              id="category"
+              value={fields.categoryId}
+              onChange={(e) =>
+                setFields((actual) => ({
+                  ...actual,
+                  categoryId: Number(e.target.value),
+                }))
+              }
+              className="w-full bg-white border border-brand-muted/30 rounded-md px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-accent"
+            >
+          {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
-        <label htmlFor=""></label>
+
+
+
+
+
+
 
 
 
