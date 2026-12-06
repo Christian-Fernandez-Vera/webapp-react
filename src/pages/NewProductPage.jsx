@@ -110,8 +110,32 @@ export default function NewProductPage() {
             placeholder="Specifiche tecniche, cassa, movimento..."
             className="w-full bg-white border border-brand-muted/30 rounded-md px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-accent"
           />
+        </div>
+
+        {/* Prezzo, disponibilità e categoria */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <label 
+            htmlFor="price"
+            className="block text-sm font-medium text-brand-dark mb-1.5"          
+            >
+              Prezzo (€)
+            </label>
+            <input 
+            id="price"
+            type="number"
+            step="0.01"
+            min="0"
+            value={fields.price}
+            onChange={(e) =>
+              setFields((actual) => ({ ...actual, price: e.target.value }))
+            }
+            className="w-full bg-white border border-brand-muted/30 rounded-md px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-accent"           
+            />
+          </div>
 
         </div>
+        <label htmlFor=""></label>
 
 
 
