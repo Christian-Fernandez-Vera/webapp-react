@@ -82,7 +82,16 @@ return (
           </span>
         </div>
 
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent mb-1">
+          {product.brand}
+        </p>
+        <h1 className="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-4">
+          {product.name}
+        </h1>
+
         
+
+
 
 
 
