@@ -89,7 +89,20 @@ return (
           {product.name}
         </h1>
 
+        <p className="text-2xl font-bold text-brand-dark mb-6">
+          {/* qui ci va il prezzo in grande */}
+          € {Number(product.price).toFixed(2)}
+        </p>
+
+        <p className="text-brand-muted leading-relaxed mb-8">
+          {product.description || "Nessuna descrizione tecnica disponibile."}
+        </p>
+
         
+
+        
+
+
 
 
 
