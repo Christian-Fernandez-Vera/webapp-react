@@ -47,9 +47,40 @@ export default function NewProductPage() {
         Nuovo Prodotto
       </h1>
 
+      <form 
+      onSubmit={handleSubmit}
+      className="bg-brand-champagne border border-brand-muted/15 rounded-lg p-8 space-y-6"
+      >
+        {/* Nome e marchio */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label 
+            htmlFor="name"
+            className="block text-sm font-medium text-brand-dark mb-1.5"
+            >
+              Nome prodotto
+            </label>
+            <input 
+            id="name"
+            type="text"
+            value={fields.name}
+            onChange={(e) => 
+              setFields((actual) => ({ ...actual, name: e.target.value }))
+            }
+            placeholder="Es. Chronomaster Automatico"
+            className="w-full bg-white border border-brand-muted/30 rounded-md px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-accent"
+             />
+          </div>
 
 
-      
+        </div>
+
+
+
+      </form>
+
+
+
     </section>
   )
 
