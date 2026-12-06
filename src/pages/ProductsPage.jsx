@@ -1,30 +1,27 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { BACKEND_API } from "../lib/vars";
-import { Loader } from "lucide-react";
+import Loader from "../components/Loader";
 import Alert from "../components/Alert";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
-
-
-
-
-
 
 export default function ProductsPage() {
   const [products, setProducts] = useState([]);
-  const [isLoading, setIsloading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
     async function fetchProducts() {
-      setIsloading(true);
+      setIsLoading(true);
       setError("");
 
       try {
-        const response = await fetch(`${BACKEND_API}products`)
+        const response = await fetch(`${BACKEND_API}products`);
 
         if (!response.ok) {
-          throw new Error("Impossibile caricare il catalogo. Riprova più tardi.");
+          throw new Error(
+            "Impossibile caricare il catalogo. Riprova più tardi.",
+          );
         }
 
         const data = await response.json();
@@ -33,58 +30,46 @@ export default function ProductsPage() {
         console.error(err);
         setError(err.message);
       } finally {
-        setIsloading(false);
+        setIsLoading(false);
       }
     }
 
     fetchProducts();
   }, []);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
   return (
     // paginazione prodotti
     <section className="max-w-6xl mx-auto px-6 py-16">
       <div className="mb=10">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent mb-2">
-        Quipurati Store
-      </p>
-      {/* Qui va il titolo del prodotto o categoria */}
-      <h1 className="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-4">
-        Catalogo Orologi
-      </h1>
-      {/* qui ci va il filtro per tipo di orologi */}
-      <p className="text-brand-muted max-w-2xl">
-        Selezione di segnatempo e accessori attivi disponibili nel nostro catalogo. 
-        {/* Qui visualizzeremo l&apos;archivio dei prodotti recuperati dal back-end
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent mb-2">
+          Quipurati Store
+        </p>
+        {/* Qui va il titolo del prodotto o categoria */}
+        <h1 className="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-4">
+          Catalogo Orologi
+        </h1>
+        {/* qui ci va il filtro per tipo di orologi */}
+        <p className="text-brand-muted max-w-2xl">
+          Selezione di segnatempo e accessori attivi disponibili nel nostro
+          catalogo.
+          {/* Qui visualizzeremo l&apos;archivio dei prodotti recuperati dal back-end
         Express tramite l&apos;endpoint{" "} */}
-        <code className="text-brand-dark font-medium">/api/products</code>.
-      </p>
+          {/* <code className="text-brand-dark font-medium">/api/products</code>. */}
+        </p>
       </div>
 
       {/* Feedback di caricamento e errore */}
-        {isLoading && <Loader text="Caricamento catalogo Quipurati..." />}
+      {isLoading && <Loader text="Caricamento catalogo Quipurati..." />}
 
-        {error !== "" && (
-          <Alert type="danger">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{error}</span>
-          </Alert>
-        )}
+      {error !== "" && (
+        <Alert type="danger">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{error}</span>
+        </Alert>
+      )}
 
-        {/* Lista di prodotti */}
-        {!isLoading && error === "" && (
+      {/* Lista di prodotti */}
+      {!isLoading && error === "" && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {products.map((product) => (
             <article
@@ -108,39 +93,17 @@ export default function ProductsPage() {
 
               <div className="mt-6 pt-4 border-t border-brand-muted/15">
                 <Link
-                    to={`/products/${product.id}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-dark hover:text-brand-accent transition-colors"
-                    >
-
-                      
-                    </Link>
+                  to={`/products/${product.id}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-dark hover:text-brand-accent transition-colors"
+                >
+                  <span>Scopri detagli</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
-
-
-              </div>
-            )}
-
-
-
-          </div>
-  
-        )}
-
-
-
-
-
-
-
-
-
-
-
-
-
-      
-
- 
+            </article>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
