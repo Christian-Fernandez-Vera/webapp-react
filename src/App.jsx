@@ -4,6 +4,8 @@ import HomePage from "./pages/HomePage";
 import ProductsPage from "./pages/ProductsPage";
 import AboutPage from "./pages/AboutPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import NewProductPage from "./pages/NewProductPage";
+import SingleProductPage from "./pages/SingleProductPage";
 
 export default function App() {
   return (
@@ -12,6 +14,8 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/products" element={<ProductsPage />} />
+          <Route path="/products/new" element={<NewProductPage />} />
+          <Route path="/products/:id" element={<SingleProductPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
