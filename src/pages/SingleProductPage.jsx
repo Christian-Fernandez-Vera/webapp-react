@@ -1,3 +1,6 @@
+import Alert from "../components/Alert";
+import Loader from "../components/Loader";
+import { AlertCircle } from "lucide-react";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -53,6 +56,29 @@ return (
       <span>Torna al catalogo</span>
     </Link>
 
+    {isLoading && <Loader text="Caricamento dettagli prodotto..." />}
+
+    {error !== "" && (
+      <Alert type="danger">
+        <AlertCircle className="w-4 h-4 shrink-0" />
+        <span>{error}</span>
+      </Alert>
+    )}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
   </section>
 
 
