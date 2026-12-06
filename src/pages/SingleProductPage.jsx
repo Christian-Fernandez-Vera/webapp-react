@@ -1,5 +1,6 @@
+import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 
 
 
@@ -42,7 +43,20 @@ useEffect(() => {
   fetchProduct();
 }, [id, navigate]);
 
+return (
+  <section className="max-w-4xl mx-auto px-6 py-16">
+    <Link
+    to= "/products"
+    className="inline-flex items-center gap-2 text-sm text-brand-muted hover:text-brand-dark mb-8 transition-colors"
+    >
+      <ArrowLeft className="w-4 h-4" />
+      <span>Torna al catalogo</span>
+    </Link>
 
+  </section>
+
+
+)
 
 
 
