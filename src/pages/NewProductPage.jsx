@@ -92,6 +92,27 @@ export default function NewProductPage() {
           </div>
         </div>
 
+        {/* Descrizione */}
+        <div>
+          <label 
+          htmlFor="description"
+          className="block text-sm font-medium text-brand-dark mb-1.5"
+          >
+            Descrizione
+          </label>
+          <textarea 
+          id="description"
+          rows={5}
+          value={fields.description}
+          onChange={(e) =>
+            setFields((actual) => ({ ...actual, description: e.target.value }))
+          }
+            placeholder="Specifiche tecniche, cassa, movimento..."
+            className="w-full bg-white border border-brand-muted/30 rounded-md px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-accent"
+          />
+
+        </div>
+
 
 
       </form>
