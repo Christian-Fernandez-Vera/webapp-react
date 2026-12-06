@@ -65,6 +65,24 @@ return (
       </Alert>
     )}
 
+   {/* Protezione obbligatoria perché lo stato iniziale è nullo */}
+    {product !== null && (
+      <article className="bg-brand-champagne border border-brand-muted/15 rounded-lg p-8 md:p-10">
+        <div className="flex flex-wrap items-center gap-3 mb-4">
+          {product.category && (
+            <span className="inline-block bg-brand-dark text-brand-light text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded">
+              {product.category.name}
+            </span>
+          )}
+          
+
+
+        </div>
+
+
+
+      </article>
+    )}
 
 
 
@@ -78,7 +96,7 @@ return (
 
 
 
-    
+
   </section>
 
 
