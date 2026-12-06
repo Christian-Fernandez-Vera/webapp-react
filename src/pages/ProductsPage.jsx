@@ -3,6 +3,7 @@ import { BACKEND_API } from "../lib/vars";
 import { Loader } from "lucide-react";
 import Alert from "../components/Alert";
 import { AlertCircle } from "lucide-react";
+import { Link } from "react-router";
 
 
 
@@ -103,6 +104,16 @@ export default function ProductsPage() {
                 <p className="text-xs text-brand-muted">
                   Disponibilità: {product.stock} pezzi
                 </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-brand-muted/15">
+                <Link
+                    to={`/products/${product.id}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-dark hover:text-brand-accent transition-colors"
+                    >
+
+                      
+                    </Link>
               </div>
 
 
