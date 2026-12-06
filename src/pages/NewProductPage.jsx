@@ -181,6 +181,22 @@ export default function NewProductPage() {
           </div>
         </div>
 
+        {/* Visibilità (casella di controllo booleana: selezionata + e.target.checked) */}
+<div className="flex items-center gap-2.5">
+          <input
+            id="isActive"
+            type="checkbox"
+            checked={fields.isActive}
+            onChange={(e) =>
+              setFields((actual) => ({
+                ...actual,
+                isActive: e.target.checked,
+              }))
+            }
+            className="w-4 h-4 accent-brand-accent rounded cursor-pointer"
+          />
+
+
 
 
 
