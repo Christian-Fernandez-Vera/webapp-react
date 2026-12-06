@@ -1,12 +1,11 @@
 import Alert from "../components/Alert";
 import Loader from "../components/Loader";
 import { Calendar } from "lucide-react";
+import { Package } from "lucide-react";
 import { AlertCircle } from "lucide-react";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-
-
 
 export default function SingleProductPage() {
   const { id } = useParams();
@@ -16,122 +15,99 @@ export default function SingleProductPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
-useEffect(() => {
-  async function fetchProduct() {
-    setIsLoading(true);
-    setError("");
+  useEffect(() => {
+    async function fetchProduct() {
+      setIsLoading(true);
+      setError("");
 
-    try {
-      const response = await fetch(`${BACKEND_API}products/${id}`);
+      try {
+        const response = await fetch(`${BACKEND_API}products/${id}`);
 
-      if (!response.ok) {
-        // 404 (non esiste) o 400 (ID non numerico) -> reindirizza a NotFoundPage
-        if (response.status === 404 || response.status === 400) {
-          navigate("/404");
-          return;
+        if (!response.ok) {
+          // 404 (non esiste) o 400 (ID non numerico) -> reindirizza a NotFoundPage
+          if (response.status === 404 || response.status === 400) {
+            navigate("/404");
+            return;
+          }
+
+          throw new Error(
+            "Errore nel caricamento del prodotto. Riprova più tardi.",
+          );
         }
 
-        throw new Error("Errore nel caricamento del prodotto. Riprova più tardi.");
+        const data = await response.json();
+        setProduct(data);
+      } catch (err) {
+        console.error(err);
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
       }
-
-      const data = await response.json();
-      setProduct(data);
-    } catch (err) {
-      console.error(err);
-      setError(err.message);
-    } finally {
-      setIsLoading(false);
     }
-  }
 
-  fetchProduct();
-}, [id, navigate]);
+    fetchProduct();
+  }, [id, navigate]);
 
-return (
-  <section className="max-w-4xl mx-auto px-6 py-16">
-    <Link
-    to= "/products"
-    className="inline-flex items-center gap-2 text-sm text-brand-muted hover:text-brand-dark mb-8 transition-colors"
-    >
-      <ArrowLeft className="w-4 h-4" />
-      <span>Torna al catalogo</span>
-    </Link>
+  return (
+    <section className="max-w-4xl mx-auto px-6 py-16">
+      <Link
+        to="/products"
+        className="inline-flex items-center gap-2 text-sm text-brand-muted hover:text-brand-dark mb-8 transition-colors"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        <span>Torna al catalogo</span>
+      </Link>
 
-    {isLoading && <Loader text="Caricamento dettagli prodotto..." />}
+      {isLoading && <Loader text="Caricamento dettagli prodotto..." />}
 
-    {error !== "" && (
-      <Alert type="danger">
-        <AlertCircle className="w-4 h-4 shrink-0" />
-        <span>{error}</span>
-      </Alert>
-    )}
+      {error !== "" && (
+        <Alert type="danger">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{error}</span>
+        </Alert>
+      )}
 
-   {/* Protezione obbligatoria perché lo stato iniziale è nullo */}
-    {product !== null && (
-      <article className="bg-brand-champagne border border-brand-muted/15 rounded-lg p-8 md:p-10">
-        <div className="flex flex-wrap items-center gap-3 mb-4">
-          {product.category && (
-            <span className="inline-block bg-brand-dark text-brand-light text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded">
-              {product.category.name}
+      {/* Protezione obbligatoria perché lo stato iniziale è nullo */}
+      {product !== null && (
+        <article className="bg-brand-champagne border border-brand-muted/15 rounded-lg p-8 md:p-10">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            {product.category && (
+              <span className="inline-block bg-brand-dark text-brand-light text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded">
+                {product.category.name}
+              </span>
+            )}
+
+            <span className="inline-flex items-center gap-1.5 text-xs text-brand-muted">
+              <Calendar className="w-3.5 h-3.5" />
+              Inserito il{" "}
+              {new Date(product.createdAt).toLocaleDateString("it-IT")}
             </span>
-          )}
+          </div>
 
-          <span className="inline-flex items-center gap-1.5 text-xs text-brand-muted">
-            <Calendar className="w-3.5 h-3.5" />
-            Inserito il {new Date(product.createdAt).toLocaleDateString("it-IT")}
-          </span>
-        </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent mb-1">
+            {product.brand}
+          </p>
+          <h1 className="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-4">
+            {product.name}
+          </h1>
 
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent mb-1">
-          {product.brand}
-        </p>
-        <h1 className="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-4">
-          {product.name}
-        </h1>
+          <p className="text-2xl font-bold text-brand-dark mb-6">
+            {/* qui ci va il prezzo in grande */}€{" "}
+            {Number(product.price).toFixed(2)}
+          </p>
 
-        <p className="text-2xl font-bold text-brand-dark mb-6">
-          {/* qui ci va il prezzo in grande */}
-          € {Number(product.price).toFixed(2)}
-        </p>
+          <p className="text-brand-muted leading-relaxed mb-8">
+            {product.description || "Nessuna descrizione tecnica disponibile."}
+          </p>
 
-        <p className="text-brand-muted leading-relaxed mb-8">
-          {product.description || "Nessuna descrizione tecnica disponibile."}
-        </p>
-
-        
-
-        
-
-
-
-
-
-
-
-      </article>
-    )}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  </section>
-
-
-)
-
-
-
-
-
-
+          <div className="pt-6 border-t border-brand-muted/15 flex items-center gap-2 text-sm text-brand-dark">
+            <Package className="w-4 h-4 text-brand-accent" />
+            <span>
+              Disponibilità in magazzino: <strong>{product.stock}</strong> unità
+            </span>
+          </div>
+        </article>
+      )}
+    </section>
+  );
 }
