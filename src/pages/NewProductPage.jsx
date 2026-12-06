@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BACKEND_API } from "../lib/vars";
-import { useEffect } from "react";
 import { Plus } from "lucide-react";
 
 
@@ -156,6 +155,8 @@ export default function NewProductPage() {
               className="w-full bg-white border border-brand-muted/30 rounded-md px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-accent"
             />
           </div>
+
+          <div>
             <label
               htmlFor="category"
               className="block text-sm font-medium text-brand-dark mb-1.5"
