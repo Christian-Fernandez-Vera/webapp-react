@@ -1,10 +1,8 @@
 import Alert from "../components/Alert";
 import Loader from "../components/Loader";
-import { Calendar } from "lucide-react";
-import { Package } from "lucide-react";
-import { AlertCircle } from "lucide-react";
-import { ArrowLeft } from "lucide-react";
-import { useState } from "react";
+import { Calendar, Package, AlertCircle, ArrowLeft } from "lucide-react";
+import { BACKEND_API } from "../lib/vars";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 
 export default function SingleProductPage() {
