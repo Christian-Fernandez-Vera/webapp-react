@@ -1,12 +1,14 @@
 import { Link, NavLink } from "react-router";
 import { Watch } from "lucide-react";
-// array di link di navigazione
+
+{/* array di link di navigazione */}
 const navLinks = [
   { label: "Home", path: "/" },
   { label: "Catalogo", path: "/products" },
   { label: "Chi siamo", path: "/about" },
+  { label: "Nuovo Prodotto", path: "/products/new" }
 ];
-//header con logo e navigazione
+{/* header con logo e navigazione*/}
 export default function AppHeader() {
   return (
     <header className="bg-brand-dark text-brand-light border-b border-brand-surface">
