@@ -82,8 +82,38 @@ export default function ProductsPage() {
           </Alert>
         )}
 
+        {/* Lista di prodotti */}
+        {!isLoading && error === "" && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {products.map((product) => (
+            <article
+              key={product.id}
+              className="bg-brand-champagne border border-brand-muted/15 rounded-lg flex flex-col justify-between p-6 hover:border-brand-accent/50 transition-colors"
+            >
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-brand-accent mb-1">
+                  {product.brand}
+                </p>
+                <h2 className="font-serif text-xl font-bold text-brand-dark mb-3">
+                  {product.name}
+                </h2>
+                <p className="text-lg font-semibold text-brand-dark mb-1">
+                  € {Number(product.price).toFixed(2)}
+                </p>
+                <p className="text-xs text-brand-muted">
+                  Disponibilità: {product.stock} pezzi
+                </p>
+              </div>
 
 
+              </div>
+            )}
+
+
+
+          </div>
+  
+        )}
 
 
 
