@@ -25,14 +25,22 @@ useEffect(() => {
           navigate("/404");
           return;
         }
+
+        throw new Error("Errore nel caricamento del prodotto. Riprova più tardi.");
       }
+
+      const data = await response.json();
+      setProduct(data);
+    } catch (err) {
+      console.error(err);
+      setError(err.message);
+    } finally {
+      setIsLoading(false);
     }
   }
 
-  return () => {
-    second
-  }
-}, [third])
+  fetchProduct();
+}, [id, navigate]);
 
 
 
