@@ -1,9 +1,10 @@
 import Alert from "../components/Alert";
 import Loader from "../components/Loader";
-import { Calendar, Package, AlertCircle, ArrowLeft } from "lucide-react";
+import { Calendar, Package, AlertCircle, ArrowLeft, Pencil } from "lucide-react";
 import { BACKEND_API } from "../lib/vars";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import DeleteProduct from "../components/features/DeleteProduct";
 
 export default function SingleProductPage() {
   const { id } = useParams();
@@ -68,7 +69,11 @@ export default function SingleProductPage() {
       {/* Protezione obbligatoria perché lo stato iniziale è nullo */}
       {product !== null && (
         <article className="bg-brand-champagne border border-brand-muted/15 rounded-lg p-8 md:p-10">
-          <div className="flex flex-wrap items-center gap-3 mb-4">
+          {/* Riga superiore: categoria, data e azioni CRUD (temporanee fino ad Auth0) */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div className="flex flex-wrap items-center gap-3"> 
+
+
             {product.category && (
               <span className="inline-block bg-brand-dark text-brand-light text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded">
                 {product.category.name}
@@ -81,6 +86,19 @@ export default function SingleProductPage() {
               {new Date(product.createdAt).toLocaleDateString("it-IT")}
             </span>
           </div>
+
+            <div className="flex items-center gap-2.5">
+              <Link
+                to={`/products/${id}/edit`}
+                className="inline-flex items-center gap-1.5 bg-brand-dark hover:bg-brand-surface text-brand-light px-4 py-2 rounded-md text-xs font-medium tracking-wide transition-colors"
+              >
+                <Pencil className="w-3.5 h-3.5 text-brand-accent" />
+                <span>Modifica</span>
+              </Link>
+              <DeleteProduct id={id} />
+              </div>
+
+            </div>
 
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent mb-1">
             {product.brand}
