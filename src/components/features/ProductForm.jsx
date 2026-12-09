@@ -4,7 +4,6 @@ import { Plus, Save } from "lucide-react";
 import { BACKEND_API } from "../../lib/vars";
 import { toast } from "react-toastify";
 
-
 const INITIAL_FIELDS = {
   name: "",
   brand: "",
@@ -14,7 +13,7 @@ const INITIAL_FIELDS = {
   isActive: true,
   categoryId: 0,
 };
-  // Copiamo quasi tutto da ProductCreatePage.jsx (form, const fields, const categories, const [fields, setFields])
+// Copiamo quasi tutto da ProductCreatePage.jsx (form, const fields, const categories, const [fields, setFields])
 
 export default function ProductForm({ updateId }) {
   const navigate = useNavigate();
@@ -28,14 +27,13 @@ export default function ProductForm({ updateId }) {
     async function fetchData() {
       try {
         const categoriesRes = await fetch(`${BACKEND_API}categories`);
-        // const data = await response.json(); ( Eliminiamo da NewProductPage.jsx)
         if (!categoriesRes.ok) {
           throw new Error("Impossibile caricare le categorie.");
         }
         const categoriesData = await categoriesRes.json();
         setCategories(categoriesData);
 
-        if(updateId) {
+        if (updateId) {
           // Modalità di modifica: richiediamo i dati dell'orologio corrente a Express
           const productRes = await fetch(`${BACKEND_API}products/${updateId}`);
 
@@ -44,7 +42,7 @@ export default function ProductForm({ updateId }) {
             return;
           }
 
-          if(!productRes.ok) {
+          if (!productRes.ok) {
             throw new Error("Impossibile caricare i dati del prodotto.");
           }
 
@@ -58,7 +56,7 @@ export default function ProductForm({ updateId }) {
             price: String(productData.price),
             stock: productData.stock,
             isActive: productData.isActive,
-            categoryId: productData.categoryId
+            categoryId: productData.category
               ? productData.category.id
               : (categoriesData[0]?.id ?? 0),
           });
@@ -66,32 +64,25 @@ export default function ProductForm({ updateId }) {
           // Modalità di creazione: reimpostiamo i campi e preselezioniamo la prima categoria
           setFields({
             ...INITIAL_FIELDS,
-            categoryId: categoriesData.length > 0 ? categoriesData[0].id: 0,
+            categoryId: categoriesData.length > 0 ? categoriesData[0].id : 0,
           });
         }
       } catch (err) {
         console.error(err);
         toast.error(err.message);
       }
-      // setCategories(data);
-      // Seleziona automaticamente l'ID della prima categoria esistente
-      // if (data.length > 0) {
-      //   setFields((actual) => ({ ...actual, categoryId: data[0].id }));
-      // } ( Eliminiamo set e if da NewProductPage.jsx)
     }
     fetchData();
   }, [updateId, navigate]);
-
-
 
   async function handleSubmit(e) {
     e.preventDefault(); // impedisce il refresh della pagina
 
     // URL dinamico e metodo HTTP a seconda che si riceva o meno updateId
+    //se updateId esiste, fare la PATCH altrimenti la POST
     const endpointUrl = updateId
-    //se updateId esiste, fare la PUT altrimenti la POST
-    ? `${BACKEND_API}products/${updateId}`
-    : `${BACKEND_API}products`;
+      ? `${BACKEND_API}products/${updateId}`
+      : `${BACKEND_API}products`;
     // ternario: dichiara la costante method usando l'operatore ternario
     const method = updateId ? "PATCH" : "POST";
 
@@ -105,14 +96,14 @@ export default function ProductForm({ updateId }) {
       const response = await fetch(endpointUrl, {
         method,
         headers: {
-          "Content-type": "application/json",
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
       });
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
-        throw new Error (
+        throw new Error(
           errorData.error || "Errore durante il salvataggio del prodotto.",
         );
       }
@@ -121,8 +112,8 @@ export default function ProductForm({ updateId }) {
 
       toast.success(
         updateId
-        ? "Prodotto aggiornato con successo."
-        : "Nuovo prodotto creato con successo",
+          ? "Prodotto aggiornato con successo."
+          : "Nuovo prodotto creato con successo",
       );
 
       // Reindirizzamento programmatico ai dettagli del prodotto creato o aggiornato
@@ -131,11 +122,7 @@ export default function ProductForm({ updateId }) {
       console.error(err);
       toast.error(err.message);
     }
-    // console.log("Payload pronto per POST /api/products:", fields); (Eliminiamo console.log da NewProductPage.jsx)
   }
-
-
-
 
   return (
     <form
@@ -307,17 +294,17 @@ export default function ProductForm({ updateId }) {
         <button
           type="submit"
           className="inline-flex items-center gap-2 bg-brand-accent hover:bg-brand-accent-hover text-white px-6 py-3 rounded-md text-sm font-medium tracking-wide transition-colors cursor-pointer"
-        > 
-        {/* Icona e label dinamiche a seconda se stiamo modificando o creando un prodotto */}
+        >
+          {/* Icona e label dinamiche a seconda se stiamo modificando o creando un prodotto */}
           {updateId ? (
             <>
-            <Save className="w-4 h-4" />
-            <span>Salva modifiche</span>
+              <Save className="w-4 h-4" />
+              <span>Salva modifiche</span>
             </>
           ) : (
             <>
-          <Plus className="w-4 h-4" />
-          <span>Crea prodotto</span>            
+              <Plus className="w-4 h-4" />
+              <span>Crea prodotto</span>
             </>
           )}
         </button>

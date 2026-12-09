@@ -26,10 +26,10 @@ export default function DeleteProduct({ id }) {
           toast.error("Prodotto non trovato.");
           return;
         }
-        throw new Error("Impossibile eliminale il prodotto. Riprova.");
+        throw new Error("Impossibile eliminare il prodotto. Riprova.");
       }
 
-      // 204 Nessun contenuto ha un corpo JSON: notifichiamo e restituiamo al catalogo
+      // 204 No Content non ha un corpo JSON.
       toast.success("Prodotto eliminato con successo.");
       navigate("/products");
     } catch (err) {
