@@ -6,6 +6,7 @@ import AboutPage from "./pages/AboutPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import NewProductPage from "./pages/NewProductPage";
 import SingleProductPage from "./pages/SingleProductPage";
+import UpdateProductPage from "./pages/UpdateProductPage";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/new" element={<NewProductPage />} />
+          <Route path="/products/:id/edit" element={<UpdateProductPage />} />
           <Route path="/products/:id" element={<SingleProductPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
