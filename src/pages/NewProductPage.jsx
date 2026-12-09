@@ -1,3 +1,5 @@
+import ProductForm from "../components/features/ProductForm";
+
 export default function NewProductPage() {
   return (
     <section className="max-w-3xl mx-auto px-6 py-16">
@@ -7,6 +9,8 @@ export default function NewProductPage() {
       <h1 className="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-8">
         Nuovo Prodotto
       </h1>
+
+      <ProductForm />
     </section>
   );
 }
