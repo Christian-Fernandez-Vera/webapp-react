@@ -270,6 +270,28 @@ export default function ProductForm({ updateId }) {
         </div>
       </div>
 
+      {/* Immagine del prodotto (file di input semi-controllato: nessun valore attributo) */}
+      <div>
+        <label
+          htmlFor="product-image"
+          className="block text-sm font-medium text-brand-dark mb-1.5"
+        >
+          Immagine prodotto (opzionale)
+        </label>
+        <input
+          id="product-image"
+          type="file"
+          accept="image/*"
+          onChange={(e) =>
+            setFields((actual) => ({
+              ...actual,
+              image: e.target.files[0] ?? null,
+            }))
+          }
+          className="w-full bg-white border border-brand-muted/30 rounded-md px-3 py-2 text-sm text-brand-muted file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:tracking-wide file:bg-brand-dark file:text-brand-light hover:file:bg-brand-surface file:transition-colors file:cursor-pointer focus:outline-none focus:border-brand-accent"
+        />
+      </div>
+
       {/* Visibilità (casella di controllo booleana: selezionata + e.target.checked) */}
       <div className="flex items-center gap-2.5">
         <input
