@@ -12,6 +12,7 @@ const INITIAL_FIELDS = {
   stock: 0,
   isActive: true,
   categoryId: 0,
+  image: null,
 };
 // Copiamo quasi tutto da ProductCreatePage.jsx (form, const fields, const categories, const [fields, setFields])
 
@@ -59,6 +60,8 @@ export default function ProductForm({ updateId }) {
             categoryId: productData.category
               ? productData.category.id
               : (categoriesData[0]?.id ?? 0),
+            // Si mette null di default perché altrimenti riceveremmo un errore da Prisma, dato che il campo image non è obbligatorio
+            image: null,
           });
         } else {
           // Modalità di creazione: reimpostiamo i campi e preselezioniamo la prima categoria
