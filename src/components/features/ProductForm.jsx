@@ -60,7 +60,6 @@ export default function ProductForm({ updateId }) {
             categoryId: productData.category
               ? productData.category.id
               : (categoriesData[0]?.id ?? 0),
-            // Si mette null di default perché altrimenti riceveremmo un errore da Prisma, dato che il campo image non è obbligatorio
             image: null,
           });
         } else {

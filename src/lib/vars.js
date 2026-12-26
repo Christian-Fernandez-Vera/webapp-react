@@ -1,3 +1,5 @@
-// Includi prefijo /api/ y barra finale per gli endpoint del componente sin repetir "/"
-// Centralizare URL dal backend per evitare ripetizioni e facilitare il cambio di URL tra locale/deploy
-export const BACKEND_API = "http://localhost:3000/api/";
+// Radice del server Express per file statici
+export const BACKEND_URL = "http://localhost:3000/";
+
+// Prefisso base per gli endpoint REST API
+export const BACKEND_API = `${BACKEND_URL}api/`;

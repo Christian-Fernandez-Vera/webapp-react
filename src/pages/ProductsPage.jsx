@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { BACKEND_API } from "../lib/vars";
+import { BACKEND_API, BACKEND_URL } from "../lib/vars";
 import Loader from "../components/Loader";
 import Alert from "../components/Alert";
 import { AlertCircle, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
+import placeholder from "../assets/no-image.jpg";
 
 export default function ProductsPage() {
   const [products, setProducts] = useState([]);
@@ -77,19 +78,34 @@ export default function ProductsPage() {
               className="bg-brand-champagne border border-brand-muted/15 rounded-lg flex flex-col justify-between p-6 hover:border-brand-accent/50 transition-colors"
             >
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-brand-accent mb-1">
-                  {product.brand}
-                </p>
-                <h2 className="font-serif text-xl font-bold text-brand-dark mb-3">
-                  {product.name}
-                </h2>
-                <p className="text-lg font-semibold text-brand-dark mb-1">
-                  {/* productController.index devuelve: id, nome, marca, prezzo, stock, isActive. dove prezzo viene come stringa decimale desde MySQL/Prisma ("149.90"), come lo formateamos con Number(product.price).toFixed(2). */}
-                  € {Number(product.price).toFixed(2)}
-                </p>
-                <p className="text-xs text-brand-muted">
-                  Disponibilità: {product.stock} pezzi
-                </p>
+                {/* Immagine prodotto da backend oppure placeholder statico importato con Vite */}
+                <div className="aspect-4/3 w-full bg-brand-light overflow-hidden border-b border-brand-muted/10">
+                  <img
+                    src={
+                      product.image
+                        ? `${BACKEND_URL}${product.image}`
+                        : placeholder
+                    }
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <div className="p-6 pb-0">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-brand-accent mb-1">
+                    {product.brand}
+                  </p>
+                  <h2 className="font-serif text-xl font-bold text-brand-dark mb-3">
+                    {product.name}
+                  </h2>
+                  <p className="text-lg font-semibold text-brand-dark mb-1">
+                    {/* productController.index devuelve: id, nome, marca, prezzo, stock, isActive. dove prezzo viene come stringa decimale desde MySQL/Prisma ("149.90"), come lo formateamos con Number(product.price).toFixed(2). */}
+                    € {Number(product.price).toFixed(2)}
+                  </p>
+                  <p className="text-xs text-brand-muted">
+                    Disponibilità: {product.stock} pezzi
+                  </p>
+                </div>
               </div>
 
               <div className="mt-6 pt-4 border-t border-brand-muted/15">
