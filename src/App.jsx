@@ -7,6 +7,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 import NewProductPage from "./pages/NewProductPage";
 import SingleProductPage from "./pages/SingleProductPage";
 import UpdateProductPage from "./pages/UpdateProductPage";
+import LoginPage from "./pages/LoginPage";
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/products/:id/edit" element={<UpdateProductPage />} />
           <Route path="/products/:id" element={<SingleProductPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
