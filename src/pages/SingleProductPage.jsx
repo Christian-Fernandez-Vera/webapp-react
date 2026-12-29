@@ -7,14 +7,16 @@ import {
   ArrowLeft,
   Pencil,
 } from "lucide-react";
-import { BACKEND_API } from "../lib/vars";
+import { BACKEND_API, BACKEND_URL } from "../lib/vars";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import DeleteProduct from "../components/features/DeleteProduct";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function SingleProductPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth0();
 
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -90,17 +92,20 @@ export default function SingleProductPage() {
                 {new Date(product.createdAt).toLocaleDateString("it-IT")}
               </span>
             </div>
-
-            <div className="flex items-center gap-2.5">
-              <Link
-                to={`/products/${id}/edit`}
-                className="inline-flex items-center gap-1.5 bg-brand-dark hover:bg-brand-surface text-brand-light px-4 py-2 rounded-md text-xs font-medium tracking-wide transition-colors"
-              >
-                <Pencil className="w-3.5 h-3.5 text-brand-accent" />
-                <span>Modifica</span>
-              </Link>
-              <DeleteProduct id={id} />
-            </div>
+            {isAuthenticated && (
+              <div className="flex items-center gap-2.5">
+                <>
+                  <Link
+                    to={`/products/${id}/edit`}
+                    className="inline-flex items-center gap-1.5 bg-brand-dark hover:bg-brand-surface text-brand-light px-4 py-2 rounded-md text-xs font-medium tracking-wide transition-colors"
+                  >
+                    <Pencil className="w-3.5 h-3.5 text-brand-accent" />
+                    <span>Modifica</span>
+                  </Link>
+                  <DeleteProduct id={id} />
+                </>
+              </div>
+            )}
           </div>
 
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent mb-1">
@@ -110,6 +115,17 @@ export default function SingleProductPage() {
             {product.name}
           </h1>
 
+          {/* Renderizziamo l'immagine solo se presente nel DB per non mostrare img rotte */}
+
+          {product.image && (
+            <div className="mb-8 rounded-lg overflow-hidden border border-brand-muted/15 bg-brand-light max-h-115">
+              <img
+                src={`${BACKEND_URL}${product.image}`}
+                alt={product.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
           <p className="text-2xl font-bold text-brand-dark mb-6">
             {/* qui ci va il prezzo in grande */}€{" "}
             {Number(product.price).toFixed(2)}
